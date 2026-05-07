@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import { SERVICE_CATEGORIES } from '../../lib/site';
+---
+
+<BaseLayout
+  title="Послуги LuxPrint — друк, сувенірка, вишивка"
+  description="Повний цикл послуг: друк та поліграфія, сувенірна продукція, комп'ютерна вишивка. Тираж від 2 одиниць."
+>
+  <section class="section pt-12 md:pt-20">
+    <div class="container-x">
+      <SectionHeading
+        eyebrow="Наші послуги"
+        title={`Допоможемо втілити\nвашу ідею`}
+        class="mb-12 md:mb-16"
+      />
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {SERVICE_CATEGORIES.map((cat) => (
+          <CategoryCard
+            title={cat.title}
+            href={cat.href}
+            color={cat.color}
+            items={cat.items}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,151 @@
+---
+/**
+ * ContactForm — форма заявки
+ * Інтеграція з Web3Forms (безкоштовний form-handler)
+ *
+ * Налаштування:
+ * 1. Зареєструйтесь на https://web3forms.com → отримайте access key
+ * 2. Покладіть PUBLIC_WEB3FORMS_KEY у .env
+ */
+export interface Props {
+  variant?: 'full' | 'compact';
+  defaultService?: string;
+  source?: string; // звідки прийшла заявка (slug сторінки)
+}
+
+const {
+  variant = 'full',
+  defaultService = '',
+  source = 'unknown',
+} = Astro.props;
+
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || 'YOUR-WEB3FORMS-KEY';
+---
+
+<form
+  class="contact-form flex flex-col gap-4"
+  data-source={source}
+>
+  <input type="hidden" name="access_key" value={accessKey} />
+  <input type="hidden" name="subject" value={`Нова заявка з сайту LuxPrint (${source})`} />
+  <input type="hidden" name="from_name" value="LuxPrint Site" />
+  <input type="hidden" name="redirect" value="https://luxprintstudio.com/dyakuyu/" />
+  <input type="hidden" name="source" value={source} />
+  <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+  <div class="grid md:grid-cols-2 gap-4">
+    <label class="block">
+      <span class="block text-sm font-medium text-ink mb-1">Ім'я *</span>
+      <input
+        type="text"
+        name="name"
+        required
+        class="w-full px-4 py-3 bg-white border border-ink/10 rounded-card-sm focus:outline-none focus:border-accent transition-colors"
+        placeholder="Як до вас звертатись"
+      />
+    </label>
+    <label class="block">
+      <span class="block text-sm font-medium text-ink mb-1">Телефон *</span>
+      <input
+        type="tel"
+        name="phone"
+        required
+        class="w-full px-4 py-3 bg-white border border-ink/10 rounded-card-sm focus:outline-none focus:border-accent transition-colors"
+        placeholder="+380 XX XXX XX XX"
+      />
+    </label>
+  </div>
+
+  {variant === 'full' && (
+    <>
+      <label class="block">
+        <span class="block text-sm font-medium text-ink mb-1">Послуга</span>
+        <select
+          name="service"
+          class="w-full px-4 py-3 bg-white border border-ink/10 rounded-card-sm focus:outline-none focus:border-accent transition-colors"
+        >
+          <option value="">Оберіть послугу</option>
+          <option value="druk" selected={defaultService === 'druk'}>Друк та поліграфія</option>
+          <option value="suveniry" selected={defaultService === 'suveniry'}>Сувенірна продукція</option>
+          <option value="vyshyvka" selected={defaultService === 'vyshyvka'}>Вишивка</option>
+          <option value="b2b" selected={defaultService === 'b2b'}>Корпоративним клієнтам</option>
+          <option value="other">Інше / не визначився</option>
+        </select>
+      </label>
+
+      <label class="block">
+        <span class="block text-sm font-medium text-ink mb-1">Опишіть задачу</span>
+        <textarea
+          name="message"
+          rows="4"
+          class="w-full px-4 py-3 bg-white border border-ink/10 rounded-card-sm focus:outline-none focus:border-accent transition-colors resize-none"
+          placeholder="Що потрібно надрукувати, тираж, терміни..."
+        ></textarea>
+      </label>
+    </>
+  )}
+
+  {variant === 'compact' && (
+    <input type="hidden" name="service" value={defaultService} />
+  )}
+
+  <button
+    type="submit"
+    class="btn-primary w-full md:w-auto md:self-start mt-2"
+  >
+    Надіслати заявку
+  </button>
+
+  <p class="text-xs text-ink/60">
+    Натискаючи кнопку, ви погоджуєтесь з <a href="/polityka-konfidentsiynosti/" class="underline hover:text-accent">політикою конфіденційності</a>.
+  </p>
+
+  <div class="form-status hidden p-4 rounded-card-sm"></div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.contact-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('.form-status');
+      const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Надсилаємо...';
+      }
+
+      try {
+        const formData = new FormData(form);
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData,
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          // Push event to dataLayer
+          (window as any).dataLayer = (window as any).dataLayer || [];
+          (window as any).dataLayer.push({
+            event: 'form_submit_main',
+            form_source: form.dataset.source,
+            form_service: (formData.get('service') as string) || 'unknown',
+          });
+          // Redirect to thank-you page
+          window.location.href = '/dyakuyu/';
+        } else {
+          throw new Error(data.message || 'Помилка надсилання');
+        }
+      } catch (err: any) {
+        if (status) {
+          status.classList.remove('hidden');
+          status.classList.add('bg-red-50', 'text-red-700');
+          status.textContent = `Помилка: ${err.message}. Спробуйте ще раз або зателефонуйте.`;
+        }
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Надіслати заявку';
+        }
+      }
+    });
+  });
+</script>

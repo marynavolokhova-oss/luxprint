@@ -1,0 +1,25 @@
+---
+/**
+ * SectionHeading — стандартний заголовок секції
+ * Eyebrow (помаранчевий) + великий H2
+ */
+export interface Props {
+  eyebrow: string;
+  title: string;
+  align?: 'center' | 'left';
+  class?: string;
+}
+
+const { eyebrow, title, align = 'center', class: className = '' } = Astro.props;
+
+const alignClass = align === 'center' ? 'text-center' : 'text-left';
+---
+
+<div class={`${alignClass} ${className}`}>
+  <p class="text-eyebrow text-accent font-semibold mb-3 md:mb-4">
+    {eyebrow}
+  </p>
+  <h2 class="text-[32px] leading-[40px] md:text-h1 font-medium tracking-tight text-ink whitespace-pre-line">
+    {title}
+  </h2>
+</div>

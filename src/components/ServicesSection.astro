@@ -1,0 +1,29 @@
+---
+/**
+ * ServicesSection — секція з 3 картками категорій
+ * Бежевий фон секції (як у Figma — там виділено окремою плашкою)
+ */
+import SectionHeading from './SectionHeading.astro';
+import CategoryCard from './CategoryCard.astro';
+import { SERVICE_CATEGORIES } from '../lib/site';
+---
+
+<section class="py-16 md:py-24 bg-sand rounded-card mx-4 md:mx-[60px] my-8">
+  <div class="px-4 md:px-12">
+    <SectionHeading
+      eyebrow="Наші Сервіси"
+      title={`Допоможемо втілити\nвашу ідею`}
+      class="mb-12 md:mb-16"
+    />
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {SERVICE_CATEGORIES.map((cat) => (
+        <CategoryCard
+          title={cat.title}
+          href={cat.href}
+          color={cat.color}
+          items={cat.items}
+        />
+      ))}
+    </div>
+  </div>
+</section>

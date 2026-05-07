@@ -1,0 +1,106 @@
+---
+/**
+ * FAQ — accordion-секція з питаннями
+ * Передається через props або використовуються дефолтні
+ */
+import SectionHeading from './SectionHeading.astro';
+
+export interface FAQItem {
+  q: string;
+  a: string;
+}
+
+export interface Props {
+  items?: FAQItem[];
+  eyebrow?: string;
+  title?: string;
+}
+
+const defaultFAQ: FAQItem[] = [
+  {
+    q: 'Які послуги ми надаємо?',
+    a: "Ми спеціалізуємося на друці та брендуванні різної продукції: від текстилю й одягу до промо-матеріалів, корпоративних подарунків та сувенірів. Також пропонуємо повний спектр поліграфічних послуг і комп'ютерну вишивку для створення унікальних рішень під будь-які потреби.",
+  },
+  {
+    q: 'Чи можна замовити повний цикл — від дизайну до готової продукції?',
+    a: 'Так, ми надаємо повний цикл послуг — від розробки дизайну до виготовлення і доставки готової продукції. Наша команда професіоналів допоможе вам на кожному етапі, щоб результат максимально відповідав вашим очікуванням і брендовим стандартам.',
+  },
+  {
+    q: 'Чи працюємо ми з індивідуальними замовленнями чи тільки з бізнесами?',
+    a: 'Ми працюємо як з приватними особами, так і з бізнесом. Мінімальний тираж — від 2 одиниць, тому одна-дві футболки з фото або кілька чашок з логотипом — це повноцінне замовлення для нас.',
+  },
+  {
+    q: 'Які види друку ми пропонуємо?',
+    a: 'Ми використовуємо різні технології залежно від матеріалу та тиражу: УФ-друк, шовкотрафаретний друк, прямий друк на тканині (DTF/DTG), сублімація, термотрансфер, друк на банерах і поліграфія.',
+  },
+  {
+    q: 'У чому різниця між шовкотрафаретом, прямим друком та термотрансфером?',
+    a: 'Шовкотрафарет ідеальний для великих тиражів з простими макетами — фарба проникає в тканину, дуже стійка. Прямий друк (DTG/DTF) підходить для складних кольорових принтів навіть на 1 шт. Термотрансфер — для логотипів і написів, особливо на спецодязі. На зустрічі допоможемо обрати оптимальний варіант.',
+  },
+  {
+    q: 'Чи можна поєднувати кілька технік на одному виробі?',
+    a: "Так, поєднання технік — звична практика. Наприклад, на худі можна нанести логотип шовкодруком, а на рукав зробити вишивку. Це дозволяє створити справді унікальний результат.",
+  },
+  {
+    q: 'Чи можна зробити тестовий зразок перед основним замовленням?',
+    a: 'Так, для великих тиражів ми завжди рекомендуємо спочатку виготовити пробний зразок. Це дає змогу оцінити якість друку, відтінки кольорів та посадку на матеріалі перед запуском всієї партії.',
+  },
+];
+
+const {
+  items = defaultFAQ,
+  eyebrow = 'Часті питання',
+  title = 'Найпоширеніші запити\nнаших клієнтів',
+} = Astro.props;
+
+// Schema.org FAQPage JSON-LD
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<section class="section">
+  <div class="container-x max-w-4xl">
+    <SectionHeading
+      eyebrow={eyebrow}
+      title={title}
+      class="mb-12"
+    />
+
+    <div class="flex flex-col gap-3">
+      {items.map((item, idx) => (
+        <details class="group bg-sand rounded-card-sm overflow-hidden">
+          <summary class="cursor-pointer list-none p-5 md:p-6 flex items-start gap-4 hover:bg-sand/80 transition-colors">
+            <span class="text-base font-semibold text-ink/60 shrink-0">
+              {String(idx + 1).padStart(2, '0')}
+            </span>
+            <h3 class="flex-1 text-base md:text-h3 font-medium text-ink pr-4">
+              {item.q}
+            </h3>
+            <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 group-open:rotate-45 transition-transform">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+              </svg>
+            </div>
+          </summary>
+          <div class="px-5 md:px-6 pb-5 md:pb-6 pl-14 md:pl-16">
+            <p class="text-body text-ink/70 leading-relaxed">
+              {item.a}
+            </p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />

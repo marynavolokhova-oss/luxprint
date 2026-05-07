@@ -1,0 +1,112 @@
+---
+/**
+ * Testimonials — секція відгуків клієнтів
+ * 4 картки з мозаїчним розташуванням кольорів (як у Figma)
+ */
+import SectionHeading from './SectionHeading.astro';
+
+const testimonials = [
+  {
+    name: 'Марина З.',
+    initials: 'МЗ',
+    date: '11.08.2025',
+    headerColor: 'bg-mint',
+    bodyColor: 'bg-sand',
+    text: "Дуже вдячна Григорію та його команді за професіоналізм! Все супер! Декілька раз користувалася послугами - друк на тканині та вишивка. Все виходило навіть краще ніж я уявляла!) Обов'язково буду замовляти ще!",
+  },
+  {
+    name: 'Катерина Г.',
+    initials: 'КГ',
+    date: 'Студія декору "Kvitka"',
+    headerColor: 'bg-sky',
+    bodyColor: 'bg-sand',
+    text: 'Уже кілька разів замовляли поліграфію для подій – флаєри, наліпки, пакування. Все чітко, злагоджено й у терміни.',
+    flipped: true,
+  },
+  {
+    name: 'Олександр Б.',
+    initials: 'ОБ',
+    date: 'Приватна особа',
+    headerColor: 'bg-lemon',
+    bodyColor: 'bg-sand',
+    text: 'Потрібно було терміново надрукувати постери для творчого проєкту. Зробили за день і ще й допомогли з макетом.',
+  },
+  {
+    name: 'Олександр Б.',
+    initials: 'ОБ',
+    date: 'Приватна особа',
+    headerColor: 'bg-sky',
+    bodyColor: 'bg-sand',
+    text: 'Замовили брендування стаканів, меню та зовнішню вивіску. Усе виконано зі смаком і точно в нашому стилі. Команда підходить до справи комплексно — від ідеї до реалізації. Рекомендуємо!',
+    flipped: true,
+  },
+];
+---
+
+<section class="section">
+  <div class="container-x">
+    <SectionHeading
+      eyebrow="Що кажуть наші клієнти"
+      title="Довіра, перевірена досвідом"
+      align="left"
+      class="mb-12"
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      {testimonials.map((t) => (
+        <div class="rounded-card overflow-hidden flex flex-col h-full">
+          {t.flipped ? (
+            <>
+              {/* Body спочатку */}
+              <div class={`${t.bodyColor} p-6 flex-1`}>
+                {/* Зірочки */}
+                <div class="flex gap-1 mb-4">
+                  {[1, 2, 3, 4, 5].map(() => (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#FF642C">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                  ))}
+                </div>
+                <p class="text-body text-ink leading-relaxed">{t.text}</p>
+              </div>
+              {/* Header потім */}
+              <div class={`${t.headerColor} p-4 flex items-center gap-3`}>
+                <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center font-semibold text-ink">
+                  {t.initials}
+                </div>
+                <div>
+                  <p class="font-medium text-ink">{t.name}</p>
+                  <p class="text-sm text-ink/60">{t.date}</p>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* Header спочатку */}
+              <div class={`${t.headerColor} p-4 flex items-center gap-3`}>
+                <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center font-semibold text-ink">
+                  {t.initials}
+                </div>
+                <div>
+                  <p class="font-medium text-ink">{t.name}</p>
+                  <p class="text-sm text-ink/60">{t.date}</p>
+                </div>
+              </div>
+              {/* Body потім */}
+              <div class={`${t.bodyColor} p-6 flex-1`}>
+                <div class="flex gap-1 mb-4">
+                  {[1, 2, 3, 4, 5].map(() => (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#FF642C">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                  ))}
+                </div>
+                <p class="text-body text-ink leading-relaxed">{t.text}</p>
+              </div>
+            </>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

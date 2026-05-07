@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import ContactForm from '../../components/ContactForm.astro';
+---
+
+<BaseLayout
+  title="Корпоративним клієнтам — LuxPrint"
+  description="Корпоративні подарунки, брендований одяг для команди, промо-продукція. Робимо комплексні B2B-замовлення."
+>
+  <section class="section pt-12 md:pt-20">
+    <div class="container-x max-w-4xl">
+      <div class="text-center mb-12">
+        <p class="eyebrow mb-4">Масштаб, якість, стабільність</p>
+        <h1 class="text-h1 font-medium mb-6">Рішення для корпоративних клієнтів</h1>
+        <p class="text-lead text-ink/70">
+          Ми виготовимо корпоративні подарунки, сувеніри та брендований одяг,<br/>
+          які працюватимуть на ваш імідж.
+        </p>
+      </div>
+
+      <div class="bg-cream rounded-card p-6 md:p-8 border border-ink/5">
+        <h2 class="text-h2 font-medium mb-6">Залиште заявку на КП</h2>
+        <ContactForm source="dlya-biznesu" defaultService="b2b" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

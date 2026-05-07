@@ -1,0 +1,163 @@
+---
+/**
+ * /preview-design/ — тестова сторінка для перевірки дизайн-системи.
+ * Показує всі базові компоненти разом.
+ *
+ * УВАГА: noindex! Не для продакшна.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import Advantages from '../components/Advantages.astro';
+import Testimonials from '../components/Testimonials.astro';
+import FAQ from '../components/FAQ.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { SERVICE_CATEGORIES } from '../lib/site';
+---
+
+<BaseLayout
+  title="Preview Design System"
+  description="Технічна сторінка для перевірки дизайн-системи"
+  noindex={true}
+>
+  {/* Hero (тестовий) */}
+  <section class="section bg-cream pt-12 md:pt-16">
+    <div class="container-x text-center max-w-4xl mx-auto">
+      <p class="eyebrow mb-4">Preview · Дизайн-система</p>
+      <h1 class="text-[40px] leading-[48px] md:text-hero font-semibold tracking-tight text-ink mb-6">
+        Друк і Брендування<br/>без Зайвого Клопоту
+      </h1>
+      <p class="text-lead text-ink/70 mb-8 max-w-2xl mx-auto">
+        LuxPrint створює продукцію, що говорить за вас. Працюємо з тиражами будь-якого обсягу та складності.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <Button variant="primary">Замовити</Button>
+        <Button variant="dark">Замовити (темна)</Button>
+        <Button variant="outline">Контурна</Button>
+      </div>
+    </div>
+  </section>
+
+  {/* Палітра */}
+  <section class="section">
+    <div class="container-x">
+      <SectionHeading
+        eyebrow="Дизайн-токени"
+        title="Палітра кольорів"
+        align="left"
+        class="mb-8"
+      />
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-9 gap-3">
+        {[
+          { name: 'accent', hex: '#FF642C', class: 'bg-accent text-white' },
+          { name: 'ink', hex: '#272729', class: 'bg-ink text-white' },
+          { name: 'cream', hex: '#FFFAEB', class: 'bg-cream text-ink border border-ink/10' },
+          { name: 'sand', hex: '#F7F2E2', class: 'bg-sand text-ink' },
+          { name: 'mint', hex: '#C6E0C1', class: 'bg-mint text-ink' },
+          { name: 'sky', hex: '#CADBF4', class: 'bg-sky text-ink' },
+          { name: 'lemon', hex: '#EAE8A9', class: 'bg-lemon text-ink' },
+          { name: 'white', hex: '#FFFFFF', class: 'bg-white text-ink border border-ink/10' },
+          { name: 'ink/70', hex: '#5A5853', class: 'bg-ink/70 text-white' },
+        ].map((c) => (
+          <div class={`${c.class} rounded-card-sm p-4 text-center`}>
+            <div class="text-sm font-semibold">{c.name}</div>
+            <div class="text-xs opacity-80 mt-1 font-mono">{c.hex}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Типографіка */}
+  <section class="section">
+    <div class="container-x max-w-4xl">
+      <SectionHeading
+        eyebrow="Типографіка"
+        title="Типографічна шкала"
+        align="left"
+        class="mb-8"
+      />
+      <div class="space-y-6">
+        <div>
+          <p class="eyebrow">Eyebrow / Підпис</p>
+          <p class="text-xs text-ink/40 mt-1">Inter SemiBold 18/24 · color: accent</p>
+        </div>
+        <div>
+          <h1 class="text-hero">Hero H1 — 80px</h1>
+          <p class="text-xs text-ink/40 mt-1">Inter SemiBold · letter-spacing: -3%</p>
+        </div>
+        <div>
+          <h2 class="text-h1">Section H1 — 56px</h2>
+          <p class="text-xs text-ink/40 mt-1">Inter Medium · letter-spacing: -3%</p>
+        </div>
+        <div>
+          <h3 class="text-h2">Card / H2 — 32px</h3>
+          <p class="text-xs text-ink/40 mt-1">Inter Medium · letter-spacing: -3%</p>
+        </div>
+        <div>
+          <h4 class="text-h3">Subheading H3 — 24px</h4>
+          <p class="text-xs text-ink/40 mt-1">Inter Medium</p>
+        </div>
+        <div>
+          <p class="text-lead">Lead — 18/28. Опис послуги, велика підпис під H1, головна думка секції.</p>
+          <p class="text-xs text-ink/40 mt-1">Manrope Regular</p>
+        </div>
+        <div>
+          <p class="text-body">Body — 16/24. Стандартний текст: описи, FAQ, відгуки. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <p class="text-xs text-ink/40 mt-1">Inter Regular</p>
+        </div>
+        <div>
+          <p class="text-small text-ink/60">Small — 14/20. Підписи, дати, мета-інформація.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Картки категорій */}
+  <section class="section bg-sand">
+    <div class="container-x">
+      <SectionHeading
+        eyebrow="Наші Сервіси"
+        title="Допоможемо втілити вашу ідею"
+        class="mb-12"
+      />
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {SERVICE_CATEGORIES.map((cat) => (
+          <CategoryCard
+            title={cat.title}
+            href={cat.href}
+            color={cat.color}
+            items={cat.items}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Process Steps */}
+  <ProcessSteps />
+
+  {/* Advantages */}
+  <Advantages />
+
+  {/* Testimonials */}
+  <Testimonials />
+
+  {/* FAQ */}
+  <FAQ />
+
+  {/* Form */}
+  <section class="section">
+    <div class="container-x max-w-3xl">
+      <SectionHeading
+        eyebrow="Зв'яжіться з нами"
+        title="Залиште заявку"
+        align="left"
+        class="mb-8"
+      />
+      <ContactForm source="preview-design" />
+    </div>
+  </section>
+</BaseLayout>

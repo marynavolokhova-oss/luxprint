@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { CONTACTS } from '../lib/site';
+---
+
+<BaseLayout
+  title="Дякуємо за заявку!"
+  description="Ваша заявка прийнята. Ми зв'яжемось з вами найближчим часом."
+  noindex={true}
+>
+  <section class="section pt-20 md:pt-32">
+    <div class="container-x max-w-2xl text-center">
+      {/* Іконка успіху */}
+      <div class="w-24 h-24 rounded-full bg-mint flex items-center justify-center mx-auto mb-8">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="text-ink">
+          <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <h1 class="text-[40px] leading-[48px] md:text-hero font-semibold tracking-tight text-ink mb-6">
+        Дякуємо за заявку!
+      </h1>
+      <p class="text-lead text-ink/70 mb-10">
+        Ми отримали ваше повідомлення і зв'яжемось протягом години в робочий час.<br/>
+        Якщо терміново — зателефонуйте нам напряму.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-3 mb-12">
+        <Button variant="primary" href={`tel:${CONTACTS.phones[0].tel}`}>
+          📞 {CONTACTS.phones[0].display}
+        </Button>
+        <Button variant="outline" href="/">
+          На головну
+        </Button>
+      </div>
+
+      <div class="bg-sand rounded-card p-6">
+        <p class="text-body text-ink/70 mb-3">Поки чекаєте — підпишіться на наші соцмережі:</p>
+        <div class="flex justify-center gap-3">
+          <a href={CONTACTS.socials.telegram} target="_blank" rel="noopener" class="px-4 py-2 bg-white rounded-pill hover:bg-cream transition-colors">Telegram</a>
+          <a href={CONTACTS.socials.instagram} target="_blank" rel="noopener" class="px-4 py-2 bg-white rounded-pill hover:bg-cream transition-colors">Instagram</a>
+          <a href={CONTACTS.socials.facebook} target="_blank" rel="noopener" class="px-4 py-2 bg-white rounded-pill hover:bg-cream transition-colors">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Подія для GTM (на випадок якщо не сработала на формі)
+  (window as any).dataLayer = (window as any).dataLayer || [];
+  (window as any).dataLayer.push({
+    event: 'thank_you_page_view',
+    page_path: '/dyakuyu/',
+  });
+</script>

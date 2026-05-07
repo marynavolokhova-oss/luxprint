@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /preview-design/
+Disallow: /dyakuyu/
+
+Sitemap: https://luxprintstudio.com/sitemap-index.xml

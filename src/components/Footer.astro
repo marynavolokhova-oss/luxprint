@@ -1,0 +1,156 @@
+---
+/**
+ * Footer — темний підвал з контактами та меню
+ */
+import { CONTACTS, NAV_FOOTER, SITE } from '../lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink text-white">
+  <div class="container-x py-12 md:py-16">
+    {/* Верхня частина: лого + меню + контакти */}
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+      {/* Лого + слоган */}
+      <div class="md:col-span-4">
+        <a href="/" class="inline-block">
+          <span class="text-2xl font-bold tracking-tight">{SITE.name}</span>
+        </a>
+        <p class="mt-4 text-sm text-white/70 leading-relaxed">
+          {SITE.description}
+        </p>
+      </div>
+
+      {/* Меню Послуги */}
+      <div class="md:col-span-2">
+        <h4 class="text-base font-semibold mb-4">{NAV_FOOTER.poslugy.title}</h4>
+        <ul class="flex flex-col gap-3">
+          {NAV_FOOTER.poslugy.links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-sm text-white/70 hover:text-white transition-colors"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Меню Компанія */}
+      <div class="md:col-span-2">
+        <h4 class="text-base font-semibold mb-4">{NAV_FOOTER.company.title}</h4>
+        <ul class="flex flex-col gap-3">
+          {NAV_FOOTER.company.links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-sm text-white/70 hover:text-white transition-colors"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Контакти */}
+      <div class="md:col-span-4">
+        <h4 class="text-base font-semibold mb-4">Контакти</h4>
+        <div class="flex flex-col gap-4">
+          <div>
+            <p class="text-xs text-accent uppercase tracking-wide mb-1">Подзвонити</p>
+            {CONTACTS.phones.map((phone) => (
+              <a
+                href={`tel:${phone.tel}`}
+                class="block text-base font-medium hover:text-accent transition-colors"
+                data-track="phone_click"
+              >
+                {phone.display}
+              </a>
+            ))}
+          </div>
+          <div>
+            <p class="text-xs text-accent uppercase tracking-wide mb-1">Написати</p>
+            <a
+              href={`mailto:${CONTACTS.email}`}
+              class="text-base font-medium hover:text-accent transition-colors"
+              data-track="email_click"
+            >
+              {CONTACTS.email}
+            </a>
+          </div>
+          <div>
+            <p class="text-xs text-accent uppercase tracking-wide mb-1">Відвідати</p>
+            <p class="text-base font-medium">{CONTACTS.address.short}</p>
+          </div>
+
+          {/* Соцмережі */}
+          <div class="flex items-center gap-3 mt-2">
+            <a
+              href={CONTACTS.socials.telegram}
+              target="_blank"
+              rel="noopener"
+              class="w-10 h-10 rounded-full bg-white/10 hover:bg-accent transition-colors flex items-center justify-center"
+              aria-label="Telegram"
+              data-track="telegram_click"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.568 8.16-1.86 8.79c-.14.625-.51.78-1.035.485l-2.85-2.1-1.375 1.32c-.15.15-.28.28-.575.28l.205-2.91 5.295-4.785c.23-.205-.05-.32-.355-.115l-6.54 4.12-2.82-.88c-.612-.19-.625-.61.13-.9l11.025-4.25c.51-.19.96.12.795.85z" />
+              </svg>
+            </a>
+            <a
+              href={CONTACTS.socials.instagram}
+              target="_blank"
+              rel="noopener"
+              class="w-10 h-10 rounded-full bg-white/10 hover:bg-accent transition-colors flex items-center justify-center"
+              aria-label="Instagram"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98C.014 8.333 0 8.741 0 12s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24s3.667-.014 4.947-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.074-1.689.074-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.667.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+              </svg>
+            </a>
+            <a
+              href={CONTACTS.socials.facebook}
+              target="_blank"
+              rel="noopener"
+              class="w-10 h-10 rounded-full bg-white/10 hover:bg-accent transition-colors flex items-center justify-center"
+              aria-label="Facebook"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+            <a
+              href={CONTACTS.socials.viber}
+              class="w-10 h-10 rounded-full bg-white/10 hover:bg-accent transition-colors flex items-center justify-center"
+              aria-label="Viber"
+              data-track="viber_click"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11.4 0C9.473.046 5.333.346 3.02 2.467 1.301 4.176.696 6.69.633 9.804.572 12.918.5 18.752 6.13 20.336v2.42s-.038.97.602 1.17c.79.247 1.245-.5 1.99-1.31.408-.444.97-1.097 1.395-1.59 3.85.324 6.81-.418 7.142-.526.78-.254 5.181-.82 5.897-6.66.74-6.018-.36-9.823-2.342-11.54-.6-.55-3.013-2.31-8.388-2.33 0 0-.397-.026-1.025-.026M11.45 1.7c.535 0 .872.024.872.024 4.546.018 6.722 1.385 7.232 1.844 1.674 1.434 2.532 4.864 1.905 9.892-.6 4.878-4.176 5.184-4.836 5.397-.282.09-2.882.738-6.153.524 0 0-2.44 2.943-3.2 3.708-.118.122-.26.17-.353.146-.13-.033-.166-.187-.165-.41l.022-4.022c-4.764-1.323-4.486-6.286-4.434-8.884.052-2.598.543-4.724 1.996-6.158 1.957-1.78 5.476-2.04 7.108-2.06l.006-.001m.273 2.434a.341.341 0 00-.342.34.341.341 0 00.342.343c1.318-.025 2.421.398 3.327 1.298.91.9 1.354 2.118 1.367 3.66a.34.34 0 10.682 0c.014-1.643-.51-3.022-1.55-4.05-1.04-1.03-2.354-1.567-3.808-1.59l-.018-.001m-3.612.875c-.226 0-.522.044-.857.262-.39.255-1.38 1.07-1.726 1.96-.172.443-.117.967.276 1.74.388.766 1.114 1.745 2.197 2.81 1.345 1.323 2.515 2.158 3.443 2.643.927.486 1.707.59 2.144.45.59-.187 1.443-1.156 1.71-1.522.282-.385.31-.73.218-1.027-.087-.282-.282-.515-.595-.748-.314-.234-.685-.42-1.026-.612-.342-.193-.625-.346-.84-.385-.215-.039-.405.03-.563.222-.157.193-.493.6-.564.668-.07.069-.144.07-.249-.025-.105-.094-.473-.405-.918-.84-.443-.435-1.08-1.114-1.43-1.628-.35-.515-.275-.62-.124-.747.151-.128.34-.328.485-.485.143-.158.205-.323.273-.523.067-.2.024-.418-.066-.594-.09-.176-.353-.798-.5-1.106-.124-.262-.247-.34-.337-.41a1.165 1.165 0 00-.408-.144 1.105 1.105 0 00-.243-.002m4.273.46a.341.341 0 100 .682c.95.014 1.643.305 2.135.83.493.527.768 1.276.762 2.295a.341.341 0 00.681 0c.007-1.144-.323-2.118-.948-2.766-.624-.65-1.503-1.026-2.62-1.04zm.85 1.434a.342.342 0 00-.34.353.34.34 0 00.34.328c.59.024.997.227 1.314.6.318.373.476.872.43 1.546a.34.34 0 00.682.046c.052-.794-.158-1.484-.59-1.998-.434-.515-1.07-.79-1.79-.875h-.045z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Нижня частина: copyright + back to top */}
+    <div class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row md:justify-between gap-4 text-sm text-white/50">
+      <p>LUXPRINT © {year}. Усі права захищені.</p>
+      <a href="#top" class="hover:text-white transition-colors">
+        Повернутись до початку ↑
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll to top
+  document.querySelector('a[href="#top"]')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>

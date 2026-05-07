@@ -1,0 +1,141 @@
+---
+/**
+ * BaseLayout — базовий шаблон усіх сторінок
+ * SEO-теги, OG-card, Header, Footer
+ */
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyMobileCTA from '../components/StickyMobileCTA.astro';
+import { SITE } from '../lib/site';
+
+export interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  canonical?: string;
+}
+
+const {
+  title,
+  description = SITE.description,
+  ogImage = '/images/og/default.jpg',
+  noindex = false,
+  canonical,
+} = Astro.props;
+
+const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, SITE.url).toString();
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE.url).toString();
+
+// GTM ID — замінити на реальний коли буде готовий
+const GTM_ID = import.meta.env.PUBLIC_GTM_ID || '';
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    {/* Primary meta */}
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+
+    {/* Open Graph */}
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:site_name" content={SITE.fullName} />
+
+    {/* Twitter Card */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {/* Theme */}
+    <meta name="theme-color" content="#FFFAEB" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    {/* Schema.org LocalBusiness */}
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'LocalBusiness',
+      name: SITE.fullName,
+      description: SITE.description,
+      url: SITE.url,
+      telephone: '+380679368314',
+      email: 'lux.print.rv@gmail.com',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'вул. Гагаріна 39, офіс 24',
+        addressLocality: 'Рівне',
+        addressRegion: 'Рівненська область',
+        postalCode: '33013',
+        addressCountry: 'UA',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 50.6199,
+        longitude: 26.2516,
+      },
+      openingHours: 'Mo-Fr 09:00-18:00',
+    })} />
+
+    {/* GTM */}
+    {GTM_ID && (
+      <script is:inline set:html={`
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','${GTM_ID}');
+      `} />
+    )}
+  </head>
+
+  <body id="top">
+    {/* GTM noscript */}
+    {GTM_ID && (
+      <noscript>
+        <iframe
+          src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+          height="0"
+          width="0"
+          style="display:none;visibility:hidden"
+        ></iframe>
+      </noscript>
+    )}
+
+    <Header />
+
+    <main>
+      <slot />
+    </main>
+
+    <Footer />
+
+    <StickyMobileCTA />
+
+    {/* Scroll depth tracking */}
+    <script>
+      let scrolled75 = false;
+      window.addEventListener('scroll', () => {
+        if (scrolled75) return;
+        const scrollPercent = (window.scrollY + window.innerHeight) / document.body.scrollHeight * 100;
+        if (scrollPercent >= 75) {
+          scrolled75 = true;
+          (window as any).dataLayer = (window as any).dataLayer || [];
+          (window as any).dataLayer.push({ event: 'scroll_75' });
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+---
+/**
+ * Hero — головний банер сайту.
+ * Eyebrow + Hero H1 + опис + CTA + декоративні зірки + 3 нахилені бейджі.
+ */
+import Button from './Button.astro';
+
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  ctaText?: string;
+  ctaHref?: string;
+  showBadges?: boolean;
+}
+
+const {
+  eyebrow = 'Рекламно-виробнича компанія',
+  title,
+  subtitle,
+  ctaText = 'Замовити',
+  ctaHref = '/kontakty/',
+  showBadges = true,
+} = Astro.props;
+---
+
+<section class="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24">
+  <div class="container-x relative">
+    {/* Декоративні зірки (тільки desktop) */}
+    {showBadges && (
+      <>
+        <div class="hidden md:block absolute top-12 right-32 -rotate-12 z-10">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="#FF642C">
+            <path d="M32 4l4.94 17.83L54 24.36 39 35.18 44.94 52 32 41.84 19.06 52 25 35.18 10 24.36l17.06-2.53L32 4z" />
+          </svg>
+        </div>
+        <div class="hidden md:block absolute bottom-32 left-24 -rotate-12 z-10">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="#FF642C">
+            <path d="M32 4l4.94 17.83L54 24.36 39 35.18 44.94 52 32 41.84 19.06 52 25 35.18 10 24.36l17.06-2.53L32 4z" />
+          </svg>
+        </div>
+      </>
+    )}
+
+    {/* Контент */}
+    <div class="text-center max-w-5xl mx-auto relative z-20">
+      {eyebrow && (
+        <p class="text-eyebrow text-accent font-semibold mb-4 md:mb-6 uppercase tracking-wider text-sm md:text-base">
+          {eyebrow}
+        </p>
+      )}
+      <h1 class="text-[40px] leading-[48px] md:text-hero font-semibold tracking-tight text-ink mb-6 md:mb-10 whitespace-pre-line">
+        {title}
+      </h1>
+      {subtitle && (
+        <p class="text-lead text-ink/70 mb-8 md:mb-12 max-w-2xl mx-auto whitespace-pre-line">
+          {subtitle}
+        </p>
+      )}
+      <Button variant="primary" href={ctaHref} trackEvent="hero_cta_click">
+        {ctaText}
+      </Button>
+    </div>
+
+    {/* Нахилені бейджі довіри (mobile + desktop) */}
+    {showBadges && (
+      <div class="mt-12 md:mt-20 grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 max-w-5xl mx-auto">
+        {/* Бейдж 1 */}
+        <div class="flex justify-center sm:justify-start">
+          <div class="md:rotate-[-8deg] bg-sky inline-flex items-center gap-3 px-5 py-3 rounded-card-sm">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-ink shrink-0">
+              <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+            </svg>
+            <span class="font-semibold text-sm text-ink">
+              Тираж від 2х<br/>одиниць
+            </span>
+          </div>
+        </div>
+
+        {/* Бейдж 2 (центр - кружечок з 10+) */}
+        <div class="flex justify-center">
+          <div class="md:rotate-[8deg] w-32 h-32 rounded-full bg-mint flex flex-col items-center justify-center text-center">
+            <span class="text-3xl font-semibold text-ink leading-none">10+</span>
+            <span class="text-xs font-medium text-ink mt-1">Років досвіду</span>
+          </div>
+        </div>
+
+        {/* Бейдж 3 */}
+        <div class="flex justify-center sm:justify-end">
+          <div class="md:rotate-[-8deg] bg-lemon inline-flex items-center gap-3 px-5 py-3 rounded-card-sm">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-ink shrink-0">
+              <path d="M2 3h20v18H2zM2 9h20M9 21V9" />
+            </svg>
+            <span class="font-semibold text-sm text-ink">
+              Власне Виробництво<br/>та Контроль Якості
+            </span>
+          </div>
+        </div>
+      </div>
+    )}
+  </div>
+</section>

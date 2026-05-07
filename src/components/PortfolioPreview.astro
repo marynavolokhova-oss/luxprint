@@ -1,0 +1,46 @@
+---
+/**
+ * PortfolioPreview — превью портфоліо на головній.
+ * Eyebrow + H1 + 4 картки робіт + посилання на повне портфоліо
+ */
+import SectionHeading from './SectionHeading.astro';
+import Button from './Button.astro';
+
+// Заглушки — буде замінено реальними фото з вашого Drive
+const portfolioItems = [
+  { src: '/images/portfolio/01.jpg', alt: 'Брендування одягу' },
+  { src: '/images/portfolio/02.jpg', alt: 'Друк сувенірної продукції' },
+  { src: '/images/portfolio/03.jpg', alt: 'Корпоративний мерч' },
+  { src: '/images/portfolio/04.jpg', alt: 'Вишивка логотипу' },
+];
+---
+
+<section class="section">
+  <div class="container-x">
+    <SectionHeading
+      eyebrow="Надихайтесь реальними кейсами"
+      title="Кілька наших улюблених проєктів"
+      class="mb-12"
+    />
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-10">
+      {portfolioItems.map((item) => (
+        <div class="rounded-card overflow-hidden bg-sand aspect-square">
+          <img
+            src={item.src}
+            alt={item.alt}
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            loading="lazy"
+            onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;w-full h-full flex items-center justify-center text-ink/30&quot;><svg width=&quot;48&quot; height=&quot;48&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot;><rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;18&quot; height=&quot;18&quot; rx=&quot;2&quot;/><circle cx=&quot;8.5&quot; cy=&quot;8.5&quot; r=&quot;1.5&quot;/><path d=&quot;M21 15l-5-5L5 21&quot;/></svg></div>'"
+          />
+        </div>
+      ))}
+    </div>
+
+    <div class="text-center">
+      <Button variant="outline" href="/portfolio/">
+        Дивитись усі роботи
+      </Button>
+    </div>
+  </div>
+</section>

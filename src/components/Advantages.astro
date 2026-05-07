@@ -1,0 +1,59 @@
+---
+/**
+ * Advantages — секція "Переваги LuxPrint"
+ * Велике зображення + 4 кольорові картки (як у Figma)
+ */
+import { ADVANTAGES } from '../lib/site';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section class="section">
+  <div class="container-x">
+    <SectionHeading
+      eyebrow="Переваги LuxPrint"
+      title="Чому обирають нас?"
+      align="left"
+      class="mb-12"
+    />
+
+    <div class="grid lg:grid-cols-2 gap-6">
+      {/* Велике зображення */}
+      <div class="aspect-[3/2] lg:aspect-auto rounded-card overflow-hidden bg-sand">
+        <img
+          src="/images/advantages-hero.jpg"
+          alt="Виробництво LuxPrint"
+          class="w-full h-full object-cover"
+          loading="lazy"
+          onerror="this.style.display='none'"
+        />
+      </div>
+
+      {/* 4 картки переваг */}
+      <div class="flex flex-col gap-4">
+        {ADVANTAGES.map((adv) => {
+          const colorClass = {
+            mint: 'bg-mint',
+            sand: 'bg-sand',
+            sky: 'bg-sky',
+            lemon: 'bg-lemon',
+          }[adv.color];
+          return (
+            <div class={`${colorClass} rounded-card-sm p-6 flex items-start gap-4`}>
+              <span class="text-base font-semibold text-ink shrink-0 w-8">
+                {adv.number}
+              </span>
+              <div class="flex-1">
+                <h3 class="text-2xl md:text-[32px] md:leading-[40px] font-medium tracking-tight text-ink mb-1">
+                  {adv.title}
+                </h3>
+                <p class="text-body text-ink/70 leading-relaxed">
+                  {adv.description}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>

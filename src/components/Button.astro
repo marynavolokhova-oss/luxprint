@@ -1,0 +1,58 @@
+---
+/**
+ * Button — універсальна CTA-кнопка
+ * Варіанти: primary (помаранчева), dark (темна), outline (контурна)
+ */
+export interface Props {
+  variant?: 'primary' | 'dark' | 'outline';
+  href?: string;
+  type?: 'button' | 'submit';
+  size?: 'md' | 'lg';
+  class?: string;
+  trackEvent?: string; // ім'я події для dataLayer
+  trackParams?: string; // JSON-string з параметрами
+}
+
+const {
+  variant = 'primary',
+  href,
+  type = 'button',
+  size = 'md',
+  class: className = '',
+  trackEvent,
+  trackParams,
+} = Astro.props;
+
+const variantClass = {
+  primary: 'btn-primary',
+  dark: 'btn-dark',
+  outline: 'btn-outline',
+}[variant];
+
+const sizeClass = size === 'lg' ? 'text-base px-10 py-5' : '';
+
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  class={`${variantClass} ${sizeClass} ${className}`}
+  href={href}
+  type={!href ? type : undefined}
+  data-track={trackEvent}
+  data-track-params={trackParams}
+>
+  <slot />
+</Tag>
+
+<script>
+  // Прив'язка трекінгу до кнопок з data-track
+  document.querySelectorAll<HTMLElement>('[data-track]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const event = el.dataset.track;
+      const params = el.dataset.trackParams ? JSON.parse(el.dataset.trackParams) : {};
+      if (event && (window as any).dataLayer) {
+        (window as any).dataLayer.push({ event, ...params });
+      }
+    });
+  });
+</script>

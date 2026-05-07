@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { CONTACTS } from '../lib/site';
+---
+
+<BaseLayout
+  title="Контакти LuxPrint — Рівне"
+  description="Адреса студії LuxPrint у Рівному, телефони, email, месенджери. Доставка по всій Україні."
+>
+  <section class="section pt-12 md:pt-20">
+    <div class="container-x max-w-6xl">
+      <SectionHeading
+        eyebrow="Зв'яжіться з нами"
+        title={`Відповімо на всі\nзапитання та допоможемо\nрозпочати замовлення`}
+        align="left"
+        class="mb-12"
+      />
+
+      <div class="grid lg:grid-cols-2 gap-12">
+        {/* Контакти */}
+        <div class="space-y-6">
+          <div>
+            <p class="eyebrow !text-left mb-2">Подзвонити</p>
+            {CONTACTS.phones.map((phone) => (
+              <a
+                href={`tel:${phone.tel}`}
+                class="block text-h3 font-medium hover:text-accent transition-colors"
+                data-track="phone_click"
+              >
+                {phone.display}
+              </a>
+            ))}
+          </div>
+          <div>
+            <p class="eyebrow !text-left mb-2">Написати</p>
+            <a
+              href={`mailto:${CONTACTS.email}`}
+              class="text-h3 font-medium hover:text-accent transition-colors"
+              data-track="email_click"
+            >
+              {CONTACTS.email}
+            </a>
+          </div>
+          <div>
+            <p class="eyebrow !text-left mb-2">Відвідати</p>
+            <p class="text-h3 font-medium">{CONTACTS.address.short}</p>
+            <p class="text-body text-ink/60 mt-1">{CONTACTS.workingHours}</p>
+          </div>
+          <div>
+            <p class="eyebrow !text-left mb-2">Доставимо</p>
+            <p class="text-h3 font-medium">{CONTACTS.delivery}</p>
+          </div>
+
+          {/* Месенджери */}
+          <div class="flex gap-3 pt-4">
+            <a href={CONTACTS.socials.telegram} target="_blank" rel="noopener" data-track="telegram_click"
+              class="px-5 py-3 bg-sky rounded-pill font-medium hover:bg-sky/80 transition-colors">
+              Telegram
+            </a>
+            <a href={CONTACTS.socials.viber} data-track="viber_click"
+              class="px-5 py-3 bg-mint rounded-pill font-medium hover:bg-mint/80 transition-colors">
+              Viber
+            </a>
+            <a href={CONTACTS.socials.instagram} target="_blank" rel="noopener"
+              class="px-5 py-3 bg-lemon rounded-pill font-medium hover:bg-lemon/80 transition-colors">
+              Instagram
+            </a>
+          </div>
+        </div>
+
+        {/* Форма */}
+        <div class="bg-cream rounded-card p-6 md:p-8 border border-ink/5">
+          <h2 class="text-h3 md:text-h2 font-medium mb-6">Залиште заявку</h2>
+          <ContactForm source="kontakty" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

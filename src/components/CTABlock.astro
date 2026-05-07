@@ -1,0 +1,49 @@
+---
+/**
+ * CTABlock — секція-розділювач з заголовком + CTA
+ * Блакитний фон, як у Figma "LuxPrint — це гнучкість..."
+ */
+import Button from './Button.astro';
+
+export interface Props {
+  title: string;
+  ctaText?: string;
+  ctaHref?: string;
+  bg?: 'sky' | 'mint' | 'lemon' | 'sand';
+}
+
+const {
+  title,
+  ctaText = 'Замовити',
+  ctaHref = '/kontakty/',
+  bg = 'sky',
+} = Astro.props;
+
+const bgClass = {
+  sky: 'bg-sky',
+  mint: 'bg-mint',
+  lemon: 'bg-lemon',
+  sand: 'bg-sand',
+}[bg];
+---
+
+<section class="py-12 md:py-16">
+  <div class="container-x">
+    <div class={`${bgClass} rounded-card overflow-hidden relative px-6 py-12 md:px-12 md:py-16 text-center`}>
+      {/* Декоративні зірки */}
+      <svg class="hidden md:block absolute top-8 left-8 -rotate-12 opacity-60" width="48" height="48" viewBox="0 0 64 64" fill="#FF642C">
+        <path d="M32 4l4.94 17.83L54 24.36 39 35.18 44.94 52 32 41.84 19.06 52 25 35.18 10 24.36l17.06-2.53L32 4z" />
+      </svg>
+      <svg class="hidden md:block absolute bottom-8 right-8 rotate-12 opacity-60" width="56" height="56" viewBox="0 0 64 64" fill="#FF642C">
+        <path d="M32 4l4.94 17.83L54 24.36 39 35.18 44.94 52 32 41.84 19.06 52 25 35.18 10 24.36l17.06-2.53L32 4z" />
+      </svg>
+
+      <h2 class="text-h2 md:text-h1 font-medium tracking-tight text-ink max-w-3xl mx-auto whitespace-pre-line mb-8 md:mb-10">
+        {title}
+      </h2>
+      <Button variant="primary" href={ctaHref} trackEvent="cta_block_click">
+        {ctaText}
+      </Button>
+    </div>
+  </div>
+</section>

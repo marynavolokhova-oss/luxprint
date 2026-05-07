@@ -1,0 +1,87 @@
+---
+/**
+ * CorporateBlock — секція "Рішення для корпоративних клієнтів"
+ * Текст ліворуч + 3 темні картки з фото справа (як у Figma)
+ */
+import Button from './Button.astro';
+
+const corporateCards = [
+  {
+    number: '01',
+    title: 'Текстиль та одяг',
+    subtitle: 'Футболки, худі, кепки, спецодяг',
+    bg: 'bg-ink',
+    image: '/images/corporate-textile.jpg',
+  },
+  {
+    number: '02',
+    title: 'Промо-продукція',
+    subtitle: 'Прапори, банери, ролапи.',
+    bg: 'bg-mint',
+    image: '/images/corporate-promo.jpg',
+  },
+  {
+    number: '03',
+    title: 'Корпоративні подарунки',
+    subtitle: 'Від концепції до виробництва',
+    bg: 'bg-sky',
+    image: '/images/corporate-gifts.jpg',
+  },
+];
+---
+
+<section class="section">
+  <div class="container-x">
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+      {/* Ліва частина — текст */}
+      <div>
+        <p class="text-eyebrow text-accent font-semibold mb-3">
+          Масштаб, якість, стабільність.
+        </p>
+        <h2 class="text-h2 md:text-h1 font-medium tracking-tight text-ink mb-6">
+          Рішення для<br/>корпоративних клієнтів
+        </h2>
+        <p class="text-lead text-ink/70 mb-8 max-w-lg">
+          Ми виготовимо корпоративні подарунки, сувеніри та брендований одяг,
+          які працюватимуть на ваш імідж.
+        </p>
+        <Button variant="primary" href="/dlya-biznesu/" trackEvent="b2b_block_click">
+          Комерційна Пропозиція
+        </Button>
+      </div>
+
+      {/* Права частина — 3 картки */}
+      <div class="grid grid-cols-3 gap-3 md:gap-4">
+        {corporateCards.map((card) => (
+          <div class={`${card.bg} rounded-card overflow-hidden aspect-[3/5] relative p-4 flex flex-col justify-between`}>
+            {/* Фонове зображення */}
+            <img
+              src={card.image}
+              alt={card.title}
+              class="absolute inset-0 w-full h-full object-cover opacity-60"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+            {/* Затемнення для тексту */}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+
+            {/* Номер */}
+            <span class="relative text-base font-semibold text-white z-10">
+              {card.number}
+            </span>
+
+            {/* Заголовки */}
+            <div class="relative z-10">
+              <h3 class="text-base md:text-lg font-semibold text-white mb-1">
+                {card.title}
+              </h3>
+              <p class="text-xs md:text-sm text-white/80">
+                {card.subtitle}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

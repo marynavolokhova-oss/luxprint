@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+---
+
+<BaseLayout
+  title="Портфоліо LuxPrint — наші роботи"
+  description="Реалізовані проєкти LuxPrint: брендування, друк, вишивка для бізнесу та приватних клієнтів."
+>
+  <section class="section pt-12 md:pt-20">
+    <div class="container-x text-center max-w-3xl">
+      <p class="eyebrow mb-4">Портфоліо</p>
+      <h1 class="text-h1 font-medium mb-6">Скоро тут будуть наші роботи</h1>
+      <p class="text-lead text-ink/70 mb-8">
+        Ми збираємо найкращі кейси. Поки що — слідкуйте за нашим Instagram.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <Button variant="primary" href="https://www.instagram.com/lux_print_studio/">Instagram з роботами</Button>
+        <Button variant="outline" href="/">На головну</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
